@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0c0a" />
+  <meta name="theme-color" content="#faf8f4" />
   <title>Blueprint &amp; Beam | Residential Construction</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -11,16 +11,19 @@
       theme: {
         extend: {
           colors: {
-            'warm-black': '#0d0c0a',
-            'surface': '#161410',
-            'accent': '#c4922a',
+            paper:   '#faf8f4',
+            surface: '#f2ede3',
+            card:    '#ffffff',
+            ink:     '#1c1814',
+            muted:   '#7a7068',
+            accent:  '#c4922a',
+            'accent-dark': '#a6781e',
             'accent-light': '#ddb96a',
-            'cream': '#f0e8d8',
-            'muted': '#857d72',
+            border:  '#e5ddd0',
           },
           fontFamily: {
-            'serif': ['Playfair Display', 'Georgia', 'serif'],
-            'sans': ['DM Sans', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans:  ['DM Sans', 'system-ui', 'sans-serif'],
           },
         }
       }
@@ -31,48 +34,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      background-color: #0d0c0a;
-      color: #f0e8d8;
+      background-color: #faf8f4;
+      color: #1c1814;
       font-family: 'DM Sans', system-ui, sans-serif;
       overflow-x: hidden;
     }
-
-    /* Touch optimisation */
     a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
     h1, h2, h3 { overflow-wrap: break-word; }
 
-    /* Safe-area padding for notched phones */
-    .safe-x { padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); }
-
-    /* Fixed grain overlay */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.22;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
-    }
-
     /* ---------- NAV ---------- */
     .nav-scrolled {
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      background: rgba(13, 12, 10, 0.9);
-      border-bottom: 1px solid rgba(196,146,42,0.15);
+      background: rgba(250,248,244,0.95);
+      border-bottom: 1px solid #e5ddd0;
+      box-shadow: 0 1px 20px rgba(28,24,20,0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     /* ---------- ANIMATIONS ---------- */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(36px); }
+      from { opacity: 0; transform: translateY(32px); }
       to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn {
@@ -88,11 +71,11 @@
       50%       { transform: translateY(7px); }
     }
 
-    .au0 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1)      forwards; }
-    .au1 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .15s forwards; opacity:0; }
-    .au2 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .3s  forwards; opacity:0; }
-    .au3 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .45s forwards; opacity:0; }
-    .ai4 { animation: fadeIn 1.1s  ease                    .55s  forwards; opacity:0; }
+    .au0 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1)       forwards; }
+    .au1 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .15s  forwards; opacity:0; }
+    .au2 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .3s   forwards; opacity:0; }
+    .au3 { animation: fadeUp 0.85s cubic-bezier(.16,1,.3,1) .45s  forwards; opacity:0; }
+    .ai4 { animation: fadeIn 1.1s  ease                    .55s   forwards; opacity:0; }
     .bounce { animation: scrollBounce 1.9s ease-in-out infinite; }
 
     /* ---------- SCROLL REVEAL ---------- */
@@ -112,7 +95,7 @@
 
     /* ---------- GOLD TEXT ---------- */
     .gold {
-      background: linear-gradient(135deg,#c4922a 0%,#ddb96a 50%,#c4922a 100%);
+      background: linear-gradient(135deg,#c4922a 0%,#ddb96a 50%,#a6781e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -121,69 +104,72 @@
     /* ---------- BUTTONS ---------- */
     .btn-g {
       display: inline-block;
-      background: #c4922a; color: #0d0c0a;
+      background: #c4922a; color: #fff;
       font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
-      padding: .95rem 2.2rem;
-      min-height: 48px;
-      transition: background .25s, transform .2s;
+      padding: .95rem 2.2rem; min-height: 48px;
+      transition: background .25s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(196,146,42,.25);
     }
-    .btn-g:hover { background: #ddb96a; transform: translateY(-1px); }
+    .btn-g:hover { background: #a6781e; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(196,146,42,.35); }
 
     .btn-o {
       display: inline-block;
-      border: 1px solid rgba(196,146,42,.45); color: #c4922a;
+      border: 1.5px solid #c4922a; color: #c4922a;
       font-weight: 500; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
-      padding: .95rem 2.2rem;
-      min-height: 48px;
-      transition: border-color .25s, background .25s;
+      padding: .95rem 2.2rem; min-height: 48px;
+      background: transparent;
+      transition: border-color .25s, background .25s, color .25s;
     }
-    .btn-o:hover { border-color: #c4922a; background: rgba(196,146,42,.08); }
+    .btn-o:hover { background: #c4922a; color: #fff; }
 
-    /* ---------- CARDS ---------- */
+    /* ---------- SERVICE CARDS ---------- */
     .s-card {
-      background: #161410; border: 1px solid #2a2620;
-      transition: border-color .3s, transform .3s;
+      background: #fff;
+      border: 1px solid #e5ddd0;
+      box-shadow: 0 2px 12px rgba(28,24,20,0.05);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
       position: relative; overflow: hidden;
     }
-    .s-card::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg,rgba(196,146,42,.05) 0%,transparent 60%);
-      opacity: 0; transition: opacity .3s;
-    }
     @media (hover: hover) {
-      .s-card:hover { border-color: rgba(196,146,42,.4); transform: translateY(-3px); }
-      .s-card:hover::before { opacity: 1; }
+      .s-card:hover {
+        border-color: #c4922a;
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(196,146,42,.12);
+      }
     }
 
+    /* ---------- TESTIMONIAL CARDS ---------- */
     .t-card {
-      background: #161410; border: 1px solid #2a2620;
-      transition: border-color .3s;
+      background: #fff;
+      border: 1px solid #e5ddd0;
+      box-shadow: 0 2px 12px rgba(28,24,20,0.05);
+      transition: box-shadow .3s, transform .3s;
     }
     @media (hover: hover) {
-      .t-card:hover { border-color: rgba(196,146,42,.3); }
+      .t-card:hover { box-shadow: 0 8px 28px rgba(196,146,42,.1); transform: translateY(-2px); }
     }
 
     /* ---------- SECTION LABEL ---------- */
     .label {
       font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
-      color: #c4922a; font-weight: 500;
+      color: #c4922a; font-weight: 600;
     }
 
     /* ---------- FORM ---------- */
     .f-label {
       display: block; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
-      color: #857d72; margin-bottom: .4rem;
+      color: #7a7068; margin-bottom: .4rem;
     }
     .f-input {
       width: 100%; background: transparent;
-      border: none; border-bottom: 1px solid #2a2620;
-      color: #f0e8d8; font-size: 1rem; font-family: 'DM Sans', sans-serif;
+      border: none; border-bottom: 1.5px solid #e5ddd0;
+      color: #1c1814; font-size: 1rem; font-family: 'DM Sans', sans-serif;
       padding: .75rem 0; outline: none;
       transition: border-color .25s;
       -webkit-appearance: none; appearance: none;
     }
     .f-input:focus { border-bottom-color: #c4922a; }
+    .f-input::placeholder { color: #bdb5ab; }
 
     /* ---------- STAT ---------- */
     .stat-num {
@@ -195,13 +181,15 @@
     /* ---------- PROCESS CIRCLE ---------- */
     .p-circle {
       width: 60px; height: 60px; border-radius: 50%;
-      border: 1px solid #c4922a;
+      border: 1.5px solid #c4922a; background: #fff;
       display: flex; align-items: center; justify-content: center;
       margin: 0 auto 1.25rem;
+      box-shadow: 0 4px 16px rgba(196,146,42,.12);
     }
 
     /* ---------- DIVIDER ---------- */
-    .divider { border: none; height: 1px; background: linear-gradient(90deg,transparent,#2a2620,transparent); }
+    .divider { border: none; height: 1px; background: linear-gradient(90deg,transparent,#e5ddd0,transparent); }
+    .divider-dark { border: none; height: 1px; background: linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent); }
 
     /* ---------- MOBILE MENU ---------- */
     .m-menu {
@@ -210,29 +198,47 @@
     }
     .m-menu.open { max-height: 440px; opacity: 1; }
 
-    /* ---------- BG GRID ---------- */
-    .bg-grid {
+    /* ---------- BG PATTERN ---------- */
+    .bg-dots {
+      background-image: radial-gradient(circle, rgba(196,146,42,.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .bg-lines {
       background-image:
-        linear-gradient(rgba(196,146,42,.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(196,146,42,.03) 1px, transparent 1px);
-      background-size: 80px 80px;
+        linear-gradient(rgba(196,146,42,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,146,42,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
 
-    /* ---------- MOBILE-FIRST OVERRIDES ---------- */
-    /* Hero bento hidden on mobile, visible from md */
+    /* ---------- HERO BENTO ---------- */
     .hero-bento { display: none; }
     @media (min-width: 768px) { .hero-bento { display: block; } }
 
-    /* Reduce section vertical padding on mobile */
+    /* ---------- SECTION PADDING ---------- */
     .sec-py { padding-top: 4.5rem; padding-bottom: 4.5rem; }
-    @media (min-width: 1024px) { .sec-py { padding-top: 8rem; padding-bottom: 8rem; } }
+    @media (min-width: 1024px) { .sec-py { padding-top: 7.5rem; padding-bottom: 7.5rem; } }
 
-    /* Card padding: tighter on mobile */
+    /* ---------- CARD PADDING ---------- */
     .card-pad { padding: 1.25rem; }
     @media (min-width: 640px) { .card-pad { padding: 2rem; } }
 
-    /* Scroll indicator hidden on short screens */
+    /* ---------- SCROLL INDICATOR ---------- */
     @media (max-height: 600px) { .bounce { display: none; } }
+
+    /* ---------- ACCENT LINE ---------- */
+    .accent-bar {
+      display: inline-block;
+      width: 2.5rem; height: 2px;
+      background: linear-gradient(90deg, #c4922a, #ddb96a);
+    }
+
+    /* ---------- ICON PILL ---------- */
+    .icon-pill {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #faf8f4; border: 1px solid #e5ddd0;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -248,42 +254,42 @@
       <a href="#" class="flex items-center gap-2 sm:gap-3">
         <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
           <rect x="4" y="21" width="26" height="9" rx="1" fill="#c4922a"/>
-          <rect x="8" y="13" width="18" height="10" rx="1" fill="#ddb96a" opacity=".75"/>
+          <rect x="8" y="13" width="18" height="10" rx="1" fill="#ddb96a" opacity=".8"/>
           <polygon points="17,2 30,13 4,13" fill="#c4922a"/>
         </svg>
         <div>
-          <div class="font-serif font-bold text-[1rem] sm:text-[1.1rem] leading-none" style="color:#f0e8d8;">
+          <div class="font-serif font-bold text-[1rem] sm:text-[1.1rem] leading-none text-[#1c1814]">
             Blueprint <span style="color:#c4922a">&amp;</span> Beam
           </div>
-          <div class="hidden sm:block text-[.6rem] tracking-[.18em] uppercase mt-[3px]" style="color:#857d72;">Residential Construction</div>
+          <div class="hidden sm:block text-[.6rem] tracking-[.18em] uppercase mt-[3px] text-[#7a7068]">Residential Construction</div>
         </div>
       </a>
 
       <!-- Desktop links -->
       <div class="hidden lg:flex items-center gap-10">
-        <a href="#services"     class="text-sm tracking-wide transition-colors hover:text-[#f0e8d8]" style="color:#857d72;">Services</a>
-        <a href="#process"      class="text-sm tracking-wide transition-colors hover:text-[#f0e8d8]" style="color:#857d72;">Process</a>
-        <a href="#about"        class="text-sm tracking-wide transition-colors hover:text-[#f0e8d8]" style="color:#857d72;">About</a>
-        <a href="#testimonials" class="text-sm tracking-wide transition-colors hover:text-[#f0e8d8]" style="color:#857d72;">Reviews</a>
+        <a href="#services"     class="text-sm tracking-wide text-[#7a7068] hover:text-[#1c1814] transition-colors">Services</a>
+        <a href="#process"      class="text-sm tracking-wide text-[#7a7068] hover:text-[#1c1814] transition-colors">Process</a>
+        <a href="#about"        class="text-sm tracking-wide text-[#7a7068] hover:text-[#1c1814] transition-colors">About</a>
+        <a href="#testimonials" class="text-sm tracking-wide text-[#7a7068] hover:text-[#1c1814] transition-colors">Reviews</a>
         <a href="#contact" class="btn-g">Get a Quote</a>
       </div>
 
-      <!-- Hamburger — 44px touch target -->
+      <!-- Hamburger -->
       <button id="hamburger" class="lg:hidden flex flex-col gap-[5px] p-3 -mr-2" aria-label="Toggle menu" aria-expanded="false">
-        <span class="block w-6 h-[1.5px] bg-[#f0e8d8] transition-all duration-300"></span>
-        <span class="block w-6 h-[1.5px] bg-[#f0e8d8] transition-all duration-300"></span>
+        <span class="block w-6 h-[1.5px] bg-[#1c1814] transition-all duration-300"></span>
+        <span class="block w-6 h-[1.5px] bg-[#1c1814] transition-all duration-300"></span>
         <span class="block w-4 h-[1.5px] transition-all duration-300" style="background:#c4922a;"></span>
       </button>
     </div>
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobileMenu" class="m-menu lg:hidden border-t" style="background:#161410;border-color:#2a2620;">
-    <div class="px-4 sm:px-6 py-5 flex flex-col gap-1" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
-      <a href="#services"     class="text-[#f0e8d8] py-3 border-b text-sm" style="border-color:#2a2620;" onclick="closeMob()">Services</a>
-      <a href="#process"      class="text-[#f0e8d8] py-3 border-b text-sm" style="border-color:#2a2620;" onclick="closeMob()">Process</a>
-      <a href="#about"        class="text-[#f0e8d8] py-3 border-b text-sm" style="border-color:#2a2620;" onclick="closeMob()">About</a>
-      <a href="#testimonials" class="text-[#f0e8d8] py-3 border-b text-sm" style="border-color:#2a2620;" onclick="closeMob()">Reviews</a>
+  <div id="mobileMenu" class="m-menu lg:hidden border-t bg-[#faf8f4]" style="border-color:#e5ddd0;">
+    <div class="px-4 sm:px-6 py-5 flex flex-col gap-1">
+      <a href="#services"     class="text-[#1c1814] py-3 border-b text-sm" style="border-color:#e5ddd0;" onclick="closeMob()">Services</a>
+      <a href="#process"      class="text-[#1c1814] py-3 border-b text-sm" style="border-color:#e5ddd0;" onclick="closeMob()">Process</a>
+      <a href="#about"        class="text-[#1c1814] py-3 border-b text-sm" style="border-color:#e5ddd0;" onclick="closeMob()">About</a>
+      <a href="#testimonials" class="text-[#1c1814] py-3 border-b text-sm" style="border-color:#e5ddd0;" onclick="closeMob()">Reviews</a>
       <a href="#contact" class="btn-g text-center mt-3" onclick="closeMob()">Get a Quote</a>
     </div>
   </div>
@@ -293,11 +299,14 @@
 <!-- ========================================================
      HERO
 ======================================================== -->
-<section class="min-h-[100dvh] flex flex-col justify-end pb-10 sm:pb-16 pt-24 sm:pt-32 lg:pt-36 relative overflow-hidden bg-grid">
+<section class="min-h-[100dvh] flex flex-col justify-end pb-10 sm:pb-16 pt-24 sm:pt-32 lg:pt-36 relative overflow-hidden bg-[#faf8f4] bg-lines">
+
+  <!-- Warm radial glow -->
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 70% 40%, rgba(196,146,42,.08) 0%, transparent 65%);"></div>
 
   <!-- Ghost watermark -->
   <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-    <span class="font-serif font-black" style="font-size:clamp(80px,18vw,240px);color:rgba(196,146,42,.035);line-height:1;white-space:nowrap;">BUILT</span>
+    <span class="font-serif font-black" style="font-size:clamp(80px,18vw,240px);color:rgba(196,146,42,.06);line-height:1;white-space:nowrap;">BUILT</span>
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 w-full relative">
@@ -306,71 +315,93 @@
       <!-- Left: copy -->
       <div>
         <div class="label mb-5 sm:mb-6 au0">Est. in Excellence</div>
-        <h1 class="font-serif font-black leading-[1.04]" style="font-size:clamp(2.5rem,6.5vw,5.8rem);">
+        <h1 class="font-serif font-black text-[#1c1814] leading-[1.04]" style="font-size:clamp(2.5rem,6.5vw,5.8rem);">
           <span class="block au0">One Company.</span>
           <span class="block au1"><em class="gold">Every Build.</em></span>
           <span class="block au2">No Exceptions.</span>
         </h1>
-        <div class="au3 mt-6 sm:mt-8 mb-5 sm:mb-8" style="width:3rem;height:2px;background:#c4922a;"></div>
-        <p class="au3 leading-relaxed text-base sm:text-[1.05rem]" style="color:#857d72;max-width:28rem;">
+        <div class="au3 mt-6 sm:mt-8 mb-5 sm:mb-8 accent-bar"></div>
+        <p class="au3 leading-relaxed text-base sm:text-[1.05rem] text-[#7a7068]" style="max-width:28rem;">
           From blueprints to the finishing coat — Blueprint &amp; Beam manages every phase of your residential build under one roof. One team, one contract, zero contractor juggling.
         </p>
-        <div class="ai4 flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 mt-8 sm:mt-10">
+        <div class="ai4 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-8 sm:mt-10">
           <a href="#contact"  class="btn-g text-center">Start Your Project</a>
           <a href="#services" class="btn-o text-center">Our Services</a>
         </div>
+
+        <!-- Trust badges -->
+        <div class="ai4 flex flex-wrap items-center gap-4 sm:gap-6 mt-8 sm:mt-10 pt-8 sm:pt-10" style="border-top:1px solid #e5ddd0;">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#fdf6e8;">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4 4.3 12.3l.7-4.1L2 5.3l4.2-.7L8 1z" fill="#c4922a"/></svg>
+            </div>
+            <span class="text-xs text-[#7a7068]">5-Star Rated</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#fdf6e8;">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2C5.8 2 4 3.8 4 6c0 3.3 4 8 4 8s4-4.7 4-8c0-2.2-1.8-4-4-4zm0 5.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#c4922a"/></svg>
+            </div>
+            <span class="text-xs text-[#7a7068]">Licensed &amp; Insured</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:#fdf6e8;">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 3L6 10 3 7" stroke="#c4922a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="text-xs text-[#7a7068]">500+ Homes Built</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Right: image bento — hidden on mobile -->
+      <!-- Right: image bento — md+ only -->
       <div class="hero-bento ai4">
-        <div class="grid grid-cols-2 gap-3" style="height:420px;">
+        <div class="grid grid-cols-2 gap-3" style="height:440px;">
 
           <!-- Tall card -->
-          <div class="rounded-xl overflow-hidden relative" style="background:linear-gradient(160deg,#1e1b14,#2e2618);">
+          <div class="rounded-2xl overflow-hidden relative shadow-lg border" style="border-color:#e5ddd0;background:linear-gradient(160deg,#f5f0e8,#ede5d4);">
             <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="200" height="460" fill="#1a1712"/>
-              <rect x="20" y="90" width="160" height="280" rx="2" fill="#242018" stroke="#322c1e" stroke-width="1"/>
-              <rect x="40" y="120" width="50" height="70" rx="1" fill="#2c2618"/>
-              <rect x="110" y="120" width="50" height="70" rx="1" fill="#2c2618"/>
-              <rect x="60" y="310" width="80" height="60" rx="1" fill="#2c2618"/>
-              <polygon points="100,40 20,90 180,90" fill="#2e2820"/>
-              <line x1="20" y1="200" x2="180" y2="200" stroke="#c4922a" stroke-width=".6" opacity=".25"/>
-              <line x1="100" y1="90" x2="100" y2="370" stroke="#c4922a" stroke-width=".6" opacity=".15"/>
+              <rect width="200" height="460" fill="#f0e8d8"/>
+              <rect x="20" y="90" width="160" height="280" rx="3" fill="#fff" stroke="#e5ddd0" stroke-width="1"/>
+              <rect x="40" y="120" width="50" height="70" rx="2" fill="#f5f0e8" stroke="#e5ddd0" stroke-width="0.5"/>
+              <rect x="110" y="120" width="50" height="70" rx="2" fill="#f5f0e8" stroke="#e5ddd0" stroke-width="0.5"/>
+              <rect x="60" y="310" width="80" height="60" rx="2" fill="#f5f0e8" stroke="#e5ddd0" stroke-width="0.5"/>
+              <polygon points="100,40 20,90 180,90" fill="#e8ddc8"/>
+              <line x1="20" y1="200" x2="180" y2="200" stroke="#c4922a" stroke-width=".8" opacity=".3"/>
             </svg>
-            <div class="absolute bottom-4 left-4">
-              <div class="text-[.62rem] tracking-widest uppercase" style="color:#857d72;">Residential</div>
-              <div class="text-sm font-medium mt-1" style="color:#f0e8d8;">New Construction</div>
+            <div class="absolute bottom-5 left-5">
+              <div class="text-[.62rem] tracking-widest uppercase text-[#7a7068]">Residential</div>
+              <div class="text-sm font-semibold mt-1 text-[#1c1814]">New Construction</div>
             </div>
+            <div class="absolute top-4 right-4 px-2 py-1 rounded-full text-[.6rem] tracking-wider uppercase font-medium" style="background:#c4922a;color:#fff;">Custom</div>
           </div>
 
-          <!-- Right column: two stacked cards -->
+          <!-- Right column: two stacked -->
           <div class="flex flex-col gap-3">
-            <div class="rounded-xl overflow-hidden relative flex-1" style="background:linear-gradient(160deg,#1e1b14,#2d2519);">
+            <div class="rounded-2xl overflow-hidden relative flex-1 shadow border" style="border-color:#e5ddd0;background:linear-gradient(160deg,#f0ebe0,#e8dfd0);">
               <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="200" height="220" fill="#191510"/>
-                <rect x="10" y="60" width="180" height="140" fill="#221f18"/>
-                <rect x="30" y="85" width="40" height="55" rx="1" fill="#1a1a14"/>
-                <rect x="90" y="85" width="40" height="55" rx="1" fill="#1a1a14"/>
-                <rect x="150" y="85" width="30" height="55" rx="1" fill="#1a1a14"/>
-                <rect x="10" y="60" width="180" height="7" fill="#c4922a" opacity=".35"/>
+                <rect width="200" height="220" fill="#ede5d4"/>
+                <rect x="10" y="60" width="180" height="140" fill="#fff" opacity=".7"/>
+                <rect x="30" y="85" width="40" height="55" rx="2" fill="#f5f0e8"/>
+                <rect x="90" y="85" width="40" height="55" rx="2" fill="#f5f0e8"/>
+                <rect x="150" y="85" width="30" height="55" rx="2" fill="#f5f0e8"/>
+                <rect x="10" y="60" width="180" height="6" fill="#c4922a" opacity=".4"/>
               </svg>
-              <div class="absolute bottom-3 left-3">
-                <div class="text-[.62rem] tracking-widest uppercase" style="color:#857d72;">Custom</div>
-                <div class="text-sm font-medium mt-0.5" style="color:#f0e8d8;">Renovation</div>
+              <div class="absolute bottom-3 left-4">
+                <div class="text-[.62rem] tracking-widest uppercase text-[#7a7068]">Expert</div>
+                <div class="text-sm font-semibold mt-0.5 text-[#1c1814]">Renovation</div>
               </div>
             </div>
-            <div class="rounded-xl overflow-hidden relative flex-1" style="background:linear-gradient(160deg,#1a1812,#252015);">
+            <div class="rounded-2xl overflow-hidden relative flex-1 shadow border" style="border-color:#e5ddd0;background:linear-gradient(160deg,#f5f0e8,#ede8da);">
               <svg class="absolute inset-0 w-full h-full" viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="200" height="220" fill="#161310"/>
-                <circle cx="100" cy="100" r="65" fill="none" stroke="#c4922a" stroke-width=".6" opacity=".2"/>
-                <circle cx="100" cy="100" r="40" fill="none" stroke="#c4922a" stroke-width=".6" opacity=".2"/>
-                <line x1="100" y1="35" x2="100" y2="165" stroke="#c4922a" stroke-width=".6" opacity=".3"/>
-                <line x1="35" y1="100" x2="165" y2="100" stroke="#c4922a" stroke-width=".6" opacity=".3"/>
-                <rect x="80" y="80" width="40" height="40" rx="2" fill="#201e18" stroke="#352e1e" stroke-width=".8"/>
+                <rect width="200" height="220" fill="#f0ebe0"/>
+                <circle cx="100" cy="100" r="65" fill="none" stroke="#c4922a" stroke-width=".8" opacity=".25"/>
+                <circle cx="100" cy="100" r="42" fill="none" stroke="#c4922a" stroke-width=".8" opacity=".2"/>
+                <line x1="100" y1="35" x2="100" y2="165" stroke="#c4922a" stroke-width=".8" opacity=".3"/>
+                <line x1="35" y1="100" x2="165" y2="100" stroke="#c4922a" stroke-width=".8" opacity=".3"/>
+                <rect x="82" y="82" width="36" height="36" rx="3" fill="#fff" stroke="#e5ddd0" stroke-width="1"/>
               </svg>
-              <div class="absolute bottom-3 left-3">
-                <div class="text-[.62rem] tracking-widest uppercase" style="color:#857d72;">Expert</div>
-                <div class="text-sm font-medium mt-0.5" style="color:#f0e8d8;">Design &amp; Planning</div>
+              <div class="absolute bottom-3 left-4">
+                <div class="text-[.62rem] tracking-widest uppercase text-[#7a7068]">Precision</div>
+                <div class="text-sm font-semibold mt-0.5 text-[#1c1814]">Design &amp; Planning</div>
               </div>
             </div>
           </div>
@@ -381,7 +412,7 @@
     <!-- Scroll hint -->
     <div class="flex justify-center mt-10 sm:mt-14 bounce">
       <div class="flex flex-col items-center gap-2">
-        <span class="text-[.62rem] tracking-widest uppercase" style="color:#857d72;">Scroll</span>
+        <span class="text-[.62rem] tracking-widest uppercase text-[#bdb5ab]">Scroll</span>
         <svg width="14" height="20" viewBox="0 0 16 22" fill="none" aria-hidden="true">
           <path d="M8 3v16M2 13l6 6 6-6" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -394,9 +425,9 @@
 <!-- ========================================================
      MARQUEE
 ======================================================== -->
-<div class="overflow-hidden py-4 border-y" style="background:#161410;border-color:#2a2620;">
+<div class="overflow-hidden py-4 border-y" style="background:#f2ede3;border-color:#e5ddd0;">
   <div class="marquee-track">
-    <div class="flex items-center gap-8 sm:gap-10 pr-8 sm:pr-10 text-[.68rem] sm:text-[.72rem] tracking-[.16em] uppercase whitespace-nowrap" style="color:#857d72;">
+    <div class="flex items-center gap-8 sm:gap-10 pr-8 sm:pr-10 text-[.68rem] tracking-[.16em] uppercase whitespace-nowrap text-[#7a7068]">
       <span>Architectural Design</span><span style="color:#c4922a;">&#9670;</span>
       <span>Foundation &amp; Framing</span><span style="color:#c4922a;">&#9670;</span>
       <span>Roofing &amp; Waterproofing</span><span style="color:#c4922a;">&#9670;</span>
@@ -406,7 +437,7 @@
       <span>Project Management</span><span style="color:#c4922a;">&#9670;</span>
       <span>Custom Builds</span><span style="color:#c4922a;">&#9670;</span>
     </div>
-    <div class="flex items-center gap-8 sm:gap-10 pr-8 sm:pr-10 text-[.68rem] sm:text-[.72rem] tracking-[.16em] uppercase whitespace-nowrap" style="color:#857d72;" aria-hidden="true">
+    <div class="flex items-center gap-8 sm:gap-10 pr-8 sm:pr-10 text-[.68rem] tracking-[.16em] uppercase whitespace-nowrap text-[#7a7068]" aria-hidden="true">
       <span>Architectural Design</span><span style="color:#c4922a;">&#9670;</span>
       <span>Foundation &amp; Framing</span><span style="color:#c4922a;">&#9670;</span>
       <span>Roofing &amp; Waterproofing</span><span style="color:#c4922a;">&#9670;</span>
@@ -423,58 +454,59 @@
 <!-- ========================================================
      SERVICES
 ======================================================== -->
-<section id="services" class="sec-py">
+<section id="services" class="sec-py bg-[#faf8f4]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-12 lg:mb-20">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-12 lg:mb-16">
       <div class="reveal">
-        <div class="label mb-3 sm:mb-4">What We Do</div>
-        <h2 class="font-serif font-bold leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
+        <div class="label mb-3">What We Do</div>
+        <h2 class="font-serif font-bold text-[#1c1814] leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
           Every Trade.<br/><em>One Team.</em>
         </h2>
       </div>
       <div class="reveal d2 flex items-end">
-        <p class="leading-relaxed text-sm sm:text-[1.02rem]" style="color:#857d72;">
+        <p class="leading-relaxed text-sm sm:text-[1.02rem] text-[#7a7068]">
           We handle the full spectrum of residential construction — from initial design through the final coat of paint. One contract, one team, one point of contact from start to finish.
         </p>
       </div>
     </div>
 
-    <!-- Bento grid -->
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
 
       <!-- 01 — Large -->
-      <div class="s-card rounded-xl card-pad lg:col-span-2 reveal">
+      <div class="s-card rounded-2xl card-pad lg:col-span-2 reveal">
         <div class="flex items-start justify-between mb-5">
           <div>
             <div class="label mb-2">01</div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold" style="color:#f0e8d8;">Architectural Design &amp; Planning</h3>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1c1814]">Architectural Design &amp; Planning</h3>
           </div>
-          <svg width="40" height="40" viewBox="0 0 46 46" fill="none" style="flex-shrink:0;" aria-hidden="true">
-            <rect x="7" y="7" width="32" height="32" rx="2" stroke="#c4922a" stroke-width="1.5"/>
-            <line x1="14" y1="18" x2="32" y2="18" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="14" y1="24" x2="26" y2="24" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="14" y1="30" x2="28" y2="30" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="35" cy="11" r="4" fill="#c4922a"/>
-          </svg>
+          <div class="icon-pill ml-4 flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+              <rect x="7" y="7" width="32" height="32" rx="2" stroke="#c4922a" stroke-width="2"/>
+              <line x1="14" y1="18" x2="32" y2="18" stroke="#c4922a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="24" x2="26" y2="24" stroke="#c4922a" stroke-width="2" stroke-linecap="round"/>
+              <line x1="14" y1="30" x2="28" y2="30" stroke="#c4922a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="35" cy="11" r="4" fill="#c4922a"/>
+            </svg>
+          </div>
         </div>
-        <p class="leading-relaxed mb-5 text-sm" style="color:#857d72;">
+        <p class="leading-relaxed mb-5 text-sm text-[#7a7068]">
           Our in-house architects collaborate with you to design a home that fits your lifestyle, budget, and lot. No third-party firms, no disconnected handoffs — design and build under one roof.
         </p>
         <div class="flex flex-wrap gap-2">
-          <span class="text-xs border rounded-full px-3 py-1" style="border-color:#2a2620;color:#857d72;">Custom Floor Plans</span>
-          <span class="text-xs border rounded-full px-3 py-1" style="border-color:#2a2620;color:#857d72;">3D Renderings</span>
-          <span class="text-xs border rounded-full px-3 py-1" style="border-color:#2a2620;color:#857d72;">Permit Filing</span>
-          <span class="text-xs border rounded-full px-3 py-1" style="border-color:#2a2620;color:#857d72;">Site Analysis</span>
+          <span class="text-xs border rounded-full px-3 py-1 text-[#7a7068]" style="border-color:#e5ddd0;">Custom Floor Plans</span>
+          <span class="text-xs border rounded-full px-3 py-1 text-[#7a7068]" style="border-color:#e5ddd0;">3D Renderings</span>
+          <span class="text-xs border rounded-full px-3 py-1 text-[#7a7068]" style="border-color:#e5ddd0;">Permit Filing</span>
+          <span class="text-xs border rounded-full px-3 py-1 text-[#7a7068]" style="border-color:#e5ddd0;">Site Analysis</span>
         </div>
       </div>
 
       <!-- 02 -->
-      <div class="s-card rounded-xl card-pad reveal d1">
+      <div class="s-card rounded-2xl card-pad reveal d1">
         <div class="label mb-2">02</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Site Prep &amp; Foundation</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">Land clearing, excavation, grading, and concrete work — the backbone every great home stands on.</p>
-        <div class="mt-5 pt-5" style="border-top:1px solid #2a2620;">
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Site Prep &amp; Foundation</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">Land clearing, excavation, grading, and concrete work — the backbone every great home stands on.</p>
+        <div class="mt-5 pt-5" style="border-top:1px solid #e5ddd0;">
           <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <path d="M3 27h24M7 27V15l8-8 8 8v12" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="11" y="19" width="8" height="8" stroke="#c4922a" stroke-width="1.5"/>
@@ -483,11 +515,11 @@
       </div>
 
       <!-- 03 -->
-      <div class="s-card rounded-xl card-pad reveal d1">
+      <div class="s-card rounded-2xl card-pad reveal d1">
         <div class="label mb-2">03</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Structural Framing</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">Precision timber and steel framing by our expert crew — structural integrity built to last generations.</p>
-        <div class="mt-5 pt-5" style="border-top:1px solid #2a2620;">
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Structural Framing</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">Precision timber and steel framing by our expert crew — structural integrity built to last generations.</p>
+        <div class="mt-5 pt-5" style="border-top:1px solid #e5ddd0;">
           <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <rect x="3" y="19" width="24" height="8" stroke="#c4922a" stroke-width="1.5" stroke-linejoin="round"/>
             <rect x="9" y="11" width="12" height="10" stroke="#c4922a" stroke-width="1.5" stroke-linejoin="round"/>
@@ -497,11 +529,11 @@
       </div>
 
       <!-- 04 -->
-      <div class="s-card rounded-xl card-pad reveal d2">
+      <div class="s-card rounded-2xl card-pad reveal d2">
         <div class="label mb-2">04</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Roofing &amp; Waterproofing</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">Complete roofing systems — shingles, metal, tile — plus full waterproofing for foundations and basements.</p>
-        <div class="mt-5 pt-5" style="border-top:1px solid #2a2620;">
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Roofing &amp; Waterproofing</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">Complete roofing systems — shingles, metal, tile — plus full waterproofing for foundations and basements.</p>
+        <div class="mt-5 pt-5" style="border-top:1px solid #e5ddd0;">
           <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <path d="M3 15L15 3l12 12" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M7 15v12h16V15" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -510,74 +542,74 @@
       </div>
 
       <!-- 05 — Wide -->
-      <div class="s-card rounded-xl card-pad md:col-span-2 reveal d2">
-        <div class="grid sm:grid-cols-3 gap-5 sm:gap-6">
+      <div class="s-card rounded-2xl card-pad md:col-span-2 reveal d2">
+        <div class="grid sm:grid-cols-3 gap-5">
           <div>
             <div class="label mb-2">05</div>
-            <h3 class="font-serif text-lg sm:text-xl font-bold mb-2" style="color:#f0e8d8;">Electrical, Plumbing &amp; HVAC</h3>
-            <p class="text-sm leading-relaxed" style="color:#857d72;">Licensed in-house specialists — all coordinated under one contract with zero seams.</p>
+            <h3 class="font-serif text-lg sm:text-xl font-bold mb-2 text-[#1c1814]">Electrical, Plumbing &amp; HVAC</h3>
+            <p class="text-sm leading-relaxed text-[#7a7068]">Licensed in-house specialists — all coordinated under one contract with zero seams.</p>
           </div>
           <div class="sm:col-span-2 grid grid-cols-3 gap-2 sm:gap-3">
-            <div class="rounded-lg p-3 sm:p-4 text-center" style="background:#0d0c0a;">
-              <svg class="mx-auto mb-2" width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <div class="rounded-xl p-3 sm:p-4 text-center border" style="background:#faf8f4;border-color:#e5ddd0;">
+              <svg class="mx-auto mb-2" width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
                 <path d="M13 3v6M13 17v6M3 13h6M17 13h6" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round"/>
                 <circle cx="13" cy="13" r="4" stroke="#c4922a" stroke-width="1.5"/>
               </svg>
-              <div class="text-xs" style="color:#857d72;">Electrical</div>
+              <div class="text-xs text-[#7a7068]">Electrical</div>
             </div>
-            <div class="rounded-lg p-3 sm:p-4 text-center" style="background:#0d0c0a;">
-              <svg class="mx-auto mb-2" width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-                <path d="M13 4 C13 4,7 10,7 16a6 6 0 0 0 12 0C19 10 13 4 13 4z" stroke="#c4922a" stroke-width="1.5" fill="none"/>
+            <div class="rounded-xl p-3 sm:p-4 text-center border" style="background:#faf8f4;border-color:#e5ddd0;">
+              <svg class="mx-auto mb-2" width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                <path d="M13 4C13 4,7 10,7 16a6 6 0 0 0 12 0C19 10 13 4 13 4z" stroke="#c4922a" stroke-width="1.5" fill="none"/>
               </svg>
-              <div class="text-xs" style="color:#857d72;">Plumbing</div>
+              <div class="text-xs text-[#7a7068]">Plumbing</div>
             </div>
-            <div class="rounded-lg p-3 sm:p-4 text-center" style="background:#0d0c0a;">
-              <svg class="mx-auto mb-2" width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <div class="rounded-xl p-3 sm:p-4 text-center border" style="background:#faf8f4;border-color:#e5ddd0;">
+              <svg class="mx-auto mb-2" width="22" height="22" viewBox="0 0 26 26" fill="none" aria-hidden="true">
                 <rect x="3" y="7" width="20" height="12" rx="2" stroke="#c4922a" stroke-width="1.5"/>
                 <path d="M7 13h12" stroke="#c4922a" stroke-width="1" stroke-linecap="round" opacity=".5"/>
               </svg>
-              <div class="text-xs" style="color:#857d72;">HVAC</div>
+              <div class="text-xs text-[#7a7068]">HVAC</div>
             </div>
           </div>
         </div>
       </div>
 
       <!-- 06 -->
-      <div class="s-card rounded-xl card-pad reveal d3">
+      <div class="s-card rounded-2xl card-pad reveal d3">
         <div class="label mb-2">06</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Interior Finishing</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">Drywall, flooring, cabinetry, painting, trim, and fixtures — crafted to your exact specifications.</p>
-        <div class="mt-5 pt-5 flex gap-2 items-center" style="border-top:1px solid #2a2620;">
-          <div class="w-5 h-5 rounded-full" style="background:#2e2820;border:1px solid #c4922a;"></div>
-          <div class="w-5 h-5 rounded-full" style="background:#3d2e1c;border:1px solid #3a3228;"></div>
-          <div class="w-5 h-5 rounded-full" style="background:#1a2030;border:1px solid #3a3228;"></div>
-          <div class="w-5 h-5 rounded-full" style="background:#1e1e1e;border:1px solid #3a3228;"></div>
-          <span class="text-xs ml-1" style="color:#857d72;">Custom palettes</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Interior Finishing</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">Drywall, flooring, cabinetry, painting, trim, and fixtures — crafted to your exact specifications.</p>
+        <div class="mt-5 pt-5 flex gap-2 items-center" style="border-top:1px solid #e5ddd0;">
+          <div class="w-5 h-5 rounded-full border-2" style="background:#c4922a;border-color:#a6781e;"></div>
+          <div class="w-5 h-5 rounded-full" style="background:#e8ddd0;border:1px solid #e5ddd0;"></div>
+          <div class="w-5 h-5 rounded-full" style="background:#d4e0d0;border:1px solid #e5ddd0;"></div>
+          <div class="w-5 h-5 rounded-full" style="background:#d0d4e8;border:1px solid #e5ddd0;"></div>
+          <span class="text-xs ml-1 text-[#7a7068]">Custom palettes</span>
         </div>
       </div>
 
       <!-- 07 -->
-      <div class="s-card rounded-xl card-pad reveal d3">
+      <div class="s-card rounded-2xl card-pad reveal d3">
         <div class="label mb-2">07</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Landscaping &amp; Exterior</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">Driveways, walkways, decks, fencing, and full landscape design to complete your home's exterior.</p>
-        <div class="mt-5 pt-5" style="border-top:1px solid #2a2620;">
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Landscaping &amp; Exterior</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">Driveways, walkways, decks, fencing, and full landscape design to complete your home's exterior.</p>
+        <div class="mt-5 pt-5" style="border-top:1px solid #e5ddd0;">
           <svg width="28" height="28" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-            <path d="M15 27V15M7 19 C7 13 15 9 15 15M23 17 C23 11 15 9 15 15" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 27V15M7 19C7 13 15 9 15 15M23 17C23 11 15 9 15 15" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M3 27h24" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
         </div>
       </div>
 
       <!-- 08 -->
-      <div class="s-card rounded-xl card-pad reveal d4">
+      <div class="s-card rounded-2xl card-pad reveal d4">
         <div class="label mb-2">08</div>
-        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3" style="color:#f0e8d8;">Project Management</h3>
-        <p class="text-sm leading-relaxed" style="color:#857d72;">A dedicated PM oversees every trade, every deadline, every decision — keeping you informed at every milestone.</p>
-        <div class="mt-5 pt-5" style="border-top:1px solid #2a2620;">
+        <h3 class="font-serif text-lg sm:text-xl font-bold mb-3 text-[#1c1814]">Project Management</h3>
+        <p class="text-sm leading-relaxed text-[#7a7068]">A dedicated PM oversees every trade, every deadline, every decision — keeping you informed at every milestone.</p>
+        <div class="mt-5 pt-5" style="border-top:1px solid #e5ddd0;">
           <div class="flex items-center gap-2">
             <div class="w-2 h-2 rounded-full" style="background:#c4922a;"></div>
-            <span class="text-xs" style="color:#857d72;">One point of contact, always</span>
+            <span class="text-xs text-[#7a7068]">One point of contact, always</span>
           </div>
         </div>
       </div>
@@ -588,73 +620,74 @@
 
 
 <!-- ========================================================
-     ONE-STOP SHOP STATEMENT
+     ONE-STOP SHOP — warm tinted section
 ======================================================== -->
-<section id="about" class="sec-py relative overflow-hidden" style="background:#0f0e0c;">
-  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 65% 50%,rgba(196,146,42,.06) 0%,transparent 65%);"></div>
+<section id="about" class="sec-py relative overflow-hidden" style="background:#f2ede3;">
+  <div class="absolute inset-0 pointer-events-none bg-dots opacity-60"></div>
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 70% 50%,rgba(196,146,42,.08) 0%,transparent 65%);"></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative">
     <div class="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center">
 
       <!-- Stats -->
       <div class="lg:col-span-2 grid grid-cols-2 gap-6 sm:gap-8 reveal">
-        <div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border" style="border-color:#e5ddd0;">
           <div class="stat-num gold" data-target="500" data-suffix="+">0+</div>
-          <div class="text-xs sm:text-sm mt-2 tracking-wide" style="color:#857d72;">Homes Built</div>
+          <div class="text-xs sm:text-sm mt-2 text-[#7a7068]">Homes Built</div>
         </div>
-        <div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border" style="border-color:#e5ddd0;">
           <div class="stat-num gold" data-target="15" data-suffix="yr">0yr</div>
-          <div class="text-xs sm:text-sm mt-2 tracking-wide" style="color:#857d72;">Experience</div>
+          <div class="text-xs sm:text-sm mt-2 text-[#7a7068]">Experience</div>
         </div>
-        <div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border" style="border-color:#e5ddd0;">
           <div class="stat-num gold" data-target="100" data-suffix="%">0%</div>
-          <div class="text-xs sm:text-sm mt-2 tracking-wide" style="color:#857d72;">In-House Trades</div>
+          <div class="text-xs sm:text-sm mt-2 text-[#7a7068]">In-House Trades</div>
         </div>
-        <div>
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border" style="border-color:#e5ddd0;">
           <div class="stat-num gold" data-target="98" data-suffix="%">0%</div>
-          <div class="text-xs sm:text-sm mt-2 tracking-wide" style="color:#857d72;">On-Time Delivery</div>
+          <div class="text-xs sm:text-sm mt-2 text-[#7a7068]">On-Time Delivery</div>
         </div>
       </div>
 
       <!-- Statement -->
       <div class="lg:col-span-3 reveal d2">
         <div class="label mb-4 sm:mb-5">The Blueprint &amp; Beam Difference</div>
-        <h2 class="font-serif font-bold leading-tight mb-6 sm:mb-8" style="font-size:clamp(1.9rem,3.8vw,3rem);">
+        <h2 class="font-serif font-bold text-[#1c1814] leading-tight mb-6 sm:mb-8" style="font-size:clamp(1.9rem,3.8vw,3rem);">
           Stop Juggling Contractors.<br/>
-          <em style="color:#c4922a;">We Handle Everything.</em>
+          <em class="gold">We Handle Everything.</em>
         </h2>
 
-        <div class="space-y-4 leading-relaxed text-sm" style="color:#857d72;">
+        <div class="space-y-4 text-sm leading-relaxed text-[#7a7068]">
           <p>Most homeowners spend months coordinating dozens of separate contractors — architects, engineers, framers, electricians, plumbers, roofers, and finishers. Every handoff is a risk. Every gap is a delay. Every miscommunication costs money.</p>
           <p>Blueprint &amp; Beam was built to eliminate that entirely. We are your single point of accountability for the entire project, from the first sketch to the moment you turn your key.</p>
         </div>
 
         <div class="mt-8 space-y-3">
-          <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border" style="border-color:#2a2620;">
-            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:#c4922a;">
-              <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full" style="background:#c4922a;"></div>
+          <div class="flex items-start gap-3 sm:gap-4 p-4 rounded-xl bg-white border shadow-sm" style="border-color:#e5ddd0;">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#fdf6e8;border:1.5px solid #c4922a;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div>
-              <div class="font-medium text-sm" style="color:#f0e8d8;">One Contract</div>
-              <div class="text-xs mt-1 leading-relaxed" style="color:#857d72;">A single agreement covering every aspect of your build. No surprise subcontractors, no hidden handoffs.</div>
+              <div class="font-semibold text-sm text-[#1c1814]">One Contract</div>
+              <div class="text-xs mt-1 leading-relaxed text-[#7a7068]">A single agreement covering every aspect of your build. No surprise subcontractors, no hidden handoffs.</div>
             </div>
           </div>
-          <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border" style="border-color:#2a2620;">
-            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:#c4922a;">
-              <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full" style="background:#c4922a;"></div>
+          <div class="flex items-start gap-3 sm:gap-4 p-4 rounded-xl bg-white border shadow-sm" style="border-color:#e5ddd0;">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#fdf6e8;border:1.5px solid #c4922a;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div>
-              <div class="font-medium text-sm" style="color:#f0e8d8;">One Timeline</div>
-              <div class="text-xs mt-1 leading-relaxed" style="color:#857d72;">Every trade is coordinated by our project managers. Delays in one phase are absorbed, not cascaded.</div>
+              <div class="font-semibold text-sm text-[#1c1814]">One Timeline</div>
+              <div class="text-xs mt-1 leading-relaxed text-[#7a7068]">Every trade is coordinated by our project managers. Delays in one phase are absorbed, not cascaded.</div>
             </div>
           </div>
-          <div class="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border" style="border-color:#2a2620;">
-            <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border flex items-center justify-center flex-shrink-0 mt-0.5" style="border-color:#c4922a;">
-              <div class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full" style="background:#c4922a;"></div>
+          <div class="flex items-start gap-3 sm:gap-4 p-4 rounded-xl bg-white border shadow-sm" style="border-color:#e5ddd0;">
+            <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:#fdf6e8;border:1.5px solid #c4922a;">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#c4922a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
             <div>
-              <div class="font-medium text-sm" style="color:#f0e8d8;">One Warranty</div>
-              <div class="text-xs mt-1 leading-relaxed" style="color:#857d72;">Comprehensive post-completion coverage on every system and surface — because we built all of it.</div>
+              <div class="font-semibold text-sm text-[#1c1814]">One Warranty</div>
+              <div class="text-xs mt-1 leading-relaxed text-[#7a7068]">Comprehensive post-completion coverage on every system and surface — because we built all of it.</div>
             </div>
           </div>
         </div>
@@ -668,12 +701,12 @@
 <!-- ========================================================
      PROCESS
 ======================================================== -->
-<section id="process" class="sec-py">
+<section id="process" class="sec-py bg-[#faf8f4]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
-    <div class="text-center mb-12 sm:mb-20 reveal">
+    <div class="text-center mb-12 sm:mb-16 reveal">
       <div class="label mb-3 sm:mb-4">How It Works</div>
-      <h2 class="font-serif font-bold leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
+      <h2 class="font-serif font-bold text-[#1c1814] leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
         Your Build,<br/><em class="gold">Simplified.</em>
       </h2>
     </div>
@@ -683,32 +716,29 @@
         <div class="p-circle">
           <span class="font-serif font-bold text-base" style="color:#c4922a;">01</span>
         </div>
-        <h3 class="font-serif text-base sm:text-lg font-bold mb-2" style="color:#f0e8d8;">Discovery Call</h3>
-        <p class="text-xs sm:text-sm leading-relaxed" style="color:#857d72;">We learn about your vision, site, timeline, and budget — no pressure, just an honest conversation.</p>
+        <h3 class="font-serif text-base sm:text-lg font-bold mb-2 text-[#1c1814]">Discovery Call</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#7a7068]">We learn about your vision, site, timeline, and budget — no pressure, just an honest conversation.</p>
       </div>
-
       <div class="reveal d1 text-center">
         <div class="p-circle">
           <span class="font-serif font-bold text-base" style="color:#c4922a;">02</span>
         </div>
-        <h3 class="font-serif text-base sm:text-lg font-bold mb-2" style="color:#f0e8d8;">Design &amp; Proposal</h3>
-        <p class="text-xs sm:text-sm leading-relaxed" style="color:#857d72;">Our architects draft your plans and deliver a comprehensive, transparent cost proposal.</p>
+        <h3 class="font-serif text-base sm:text-lg font-bold mb-2 text-[#1c1814]">Design &amp; Proposal</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#7a7068]">Our architects draft your plans and deliver a comprehensive, transparent cost proposal.</p>
       </div>
-
       <div class="reveal d2 text-center">
         <div class="p-circle">
           <span class="font-serif font-bold text-base" style="color:#c4922a;">03</span>
         </div>
-        <h3 class="font-serif text-base sm:text-lg font-bold mb-2" style="color:#f0e8d8;">Build Phase</h3>
-        <p class="text-xs sm:text-sm leading-relaxed" style="color:#857d72;">Our full team executes every phase — you receive weekly updates and milestone reports throughout.</p>
+        <h3 class="font-serif text-base sm:text-lg font-bold mb-2 text-[#1c1814]">Build Phase</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#7a7068]">Our full team executes every phase — you receive weekly updates and milestone reports throughout.</p>
       </div>
-
       <div class="reveal d3 text-center">
         <div class="p-circle">
           <span class="font-serif font-bold text-base" style="color:#c4922a;">04</span>
         </div>
-        <h3 class="font-serif text-base sm:text-lg font-bold mb-2" style="color:#f0e8d8;">Keys &amp; Warranty</h3>
-        <p class="text-xs sm:text-sm leading-relaxed" style="color:#857d72;">We walk you through every system, hand over your keys, and stay on call through our warranty period.</p>
+        <h3 class="font-serif text-base sm:text-lg font-bold mb-2 text-[#1c1814]">Keys &amp; Warranty</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#7a7068]">We walk you through every system, hand over your keys, and stay on call through our warranty period.</p>
       </div>
     </div>
 
@@ -717,72 +747,72 @@
 
 
 <!-- ========================================================
-     TESTIMONIALS
+     TESTIMONIALS — tinted section
 ======================================================== -->
-<section id="testimonials" class="sec-py" style="background:#0f0e0c;">
+<section id="testimonials" class="sec-py" style="background:#f2ede3;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-10 sm:mb-16">
+    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-10 sm:mb-14">
       <div class="reveal">
         <div class="label mb-3 sm:mb-4">Client Stories</div>
-        <h2 class="font-serif font-bold leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
+        <h2 class="font-serif font-bold text-[#1c1814] leading-tight" style="font-size:clamp(2.2rem,4vw,3.4rem);">
           Built for Real<br/><em class="gold">Homeowners.</em>
         </h2>
       </div>
       <div class="reveal d2 flex items-end">
-        <p class="leading-relaxed text-sm sm:text-[1.02rem]" style="color:#857d72;">Every project is a relationship. Here's what our clients say about building with Blueprint &amp; Beam.</p>
+        <p class="leading-relaxed text-sm sm:text-[1.02rem] text-[#7a7068]">Every project is a relationship. Here's what our clients say about building with Blueprint &amp; Beam.</p>
       </div>
     </div>
 
     <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
 
-      <div class="t-card rounded-xl card-pad reveal">
-        <div class="flex gap-1 mb-4 sm:mb-5">
+      <div class="t-card rounded-2xl card-pad reveal">
+        <div class="flex gap-1 mb-4">
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
         </div>
-        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base" style="color:#f0e8d8;">"We built our forever home without a single contractor dispute. Blueprint &amp; Beam handled absolutely everything — we just showed up at the end to collect our keys."</p>
-        <div class="flex items-center gap-3 sm:gap-4" style="border-top:1px solid #2a2620;padding-top:1.25rem;">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;background:#161410;">
+        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base text-[#1c1814]">"We built our forever home without a single contractor dispute. Blueprint &amp; Beam handled absolutely everything — we just showed up at the end to collect our keys."</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid #e5ddd0;padding-top:1.25rem;">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:#fdf6e8;border:1px solid #e5ddd0;">
             <span class="font-serif font-bold text-sm" style="color:#c4922a;">M</span>
           </div>
           <div>
-            <div class="text-sm font-medium" style="color:#f0e8d8;">Marcus &amp; Diana L.</div>
-            <div class="text-xs mt-0.5" style="color:#857d72;">Custom 4-bed build, 2023</div>
+            <div class="text-sm font-semibold text-[#1c1814]">Marcus &amp; Diana L.</div>
+            <div class="text-xs mt-0.5 text-[#7a7068]">Custom 4-bed build, 2023</div>
           </div>
         </div>
       </div>
 
-      <div class="t-card rounded-xl card-pad reveal d1">
-        <div class="flex gap-1 mb-4 sm:mb-5">
+      <div class="t-card rounded-2xl card-pad reveal d1">
+        <div class="flex gap-1 mb-4">
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
         </div>
-        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base" style="color:#f0e8d8;">"The one-stop model is genuinely different. Our project manager knew every detail because it was all one team from day one. No gaps, no surprises."</p>
-        <div class="flex items-center gap-3 sm:gap-4" style="border-top:1px solid #2a2620;padding-top:1.25rem;">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;background:#161410;">
+        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base text-[#1c1814]">"The one-stop model is genuinely different. Our project manager knew every detail because it was all one team from day one. No gaps, no surprises."</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid #e5ddd0;padding-top:1.25rem;">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:#fdf6e8;border:1px solid #e5ddd0;">
             <span class="font-serif font-bold text-sm" style="color:#c4922a;">R</span>
           </div>
           <div>
-            <div class="text-sm font-medium" style="color:#f0e8d8;">Rachel T.</div>
-            <div class="text-xs mt-0.5" style="color:#857d72;">Full renovation, 2024</div>
+            <div class="text-sm font-semibold text-[#1c1814]">Rachel T.</div>
+            <div class="text-xs mt-0.5 text-[#7a7068]">Full renovation, 2024</div>
           </div>
         </div>
       </div>
 
-      <div class="t-card rounded-xl card-pad reveal d2">
-        <div class="flex gap-1 mb-4 sm:mb-5">
+      <div class="t-card rounded-2xl card-pad reveal d2">
+        <div class="flex gap-1 mb-4">
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
           <span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span><span style="color:#c4922a;">&#9733;</span>
         </div>
-        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base" style="color:#f0e8d8;">"On budget. Two weeks early. I've since referred three neighbors. Blueprint &amp; Beam is the only call you need to make."</p>
-        <div class="flex items-center gap-3 sm:gap-4" style="border-top:1px solid #2a2620;padding-top:1.25rem;">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;background:#161410;">
+        <p class="font-serif italic leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base text-[#1c1814]">"On budget. Two weeks early. I've since referred three neighbors. Blueprint &amp; Beam is the only call you need to make."</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid #e5ddd0;padding-top:1.25rem;">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background:#fdf6e8;border:1px solid #e5ddd0;">
             <span class="font-serif font-bold text-sm" style="color:#c4922a;">J</span>
           </div>
           <div>
-            <div class="text-sm font-medium" style="color:#f0e8d8;">James O.</div>
-            <div class="text-xs mt-0.5" style="color:#857d72;">New construction, 2024</div>
+            <div class="text-sm font-semibold text-[#1c1814]">James O.</div>
+            <div class="text-xs mt-0.5 text-[#7a7068]">New construction, 2024</div>
           </div>
         </div>
       </div>
@@ -793,59 +823,55 @@
 
 
 <!-- ========================================================
-     CONTACT / CTA
+     CONTACT
 ======================================================== -->
-<section id="contact" class="sec-py relative overflow-hidden">
-  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 25% 50%,rgba(196,146,42,.07) 0%,transparent 65%);"></div>
-
+<section id="contact" class="sec-py bg-[#faf8f4]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-24">
 
-      <!-- Left: copy & info -->
+      <!-- Left -->
       <div class="reveal">
         <div class="label mb-4 sm:mb-5">Let's Build Together</div>
-        <h2 class="font-serif font-bold leading-tight mb-6 sm:mb-8" style="font-size:clamp(2.2rem,4vw,3.4rem);">
+        <h2 class="font-serif font-bold text-[#1c1814] leading-tight mb-6 sm:mb-8" style="font-size:clamp(2.2rem,4vw,3.4rem);">
           Ready to Start<br/><em class="gold">Your Project?</em>
         </h2>
-        <p class="leading-relaxed mb-8 sm:mb-10 text-sm sm:text-[1.02rem]" style="color:#857d72;">
+        <p class="leading-relaxed mb-8 sm:mb-10 text-sm sm:text-[1.02rem] text-[#7a7068]">
           Tell us about your vision. We'll get back to you within one business day with a free, no-pressure consultation.
         </p>
 
         <div class="space-y-4 sm:space-y-5">
           <div class="flex items-center gap-3 sm:gap-4">
-            <div class="w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;">
+            <div class="icon-pill">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 1.5C5.51 1.5 3.5 3.51 3.5 6c0 3.75 4.5 8.5 4.5 8.5s4.5-4.75 4.5-8.5c0-2.49-2.01-4.5-4.5-4.5zm0 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#c4922a"/>
               </svg>
             </div>
             <div>
-              <div class="text-[.62rem] uppercase tracking-wider" style="color:#857d72;">Location</div>
-              <div class="text-sm mt-0.5" style="color:#f0e8d8;">Serving the greater metropolitan area &amp; surrounding counties</div>
+              <div class="text-[.62rem] uppercase tracking-wider text-[#7a7068]">Location</div>
+              <div class="text-sm mt-0.5 text-[#1c1814]">Serving the greater metropolitan area &amp; surrounding counties</div>
             </div>
           </div>
-
           <div class="flex items-center gap-3 sm:gap-4">
-            <div class="w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;">
+            <div class="icon-pill">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.2 1.8h2.6L7.1 5.1 5.4 6.3c.9 1.8 2.5 3.4 4.3 4.3l1.2-1.7L14.2 10.4v2.6c0 .66-.54 1.2-1.2 1.2A11.2 11.2 0 0 1 1.8 3c0-.66.54-1.2 1.2-1.2z" fill="#c4922a"/>
               </svg>
             </div>
             <div>
-              <div class="text-[.62rem] uppercase tracking-wider" style="color:#857d72;">Phone</div>
-              <div class="text-sm mt-0.5" style="color:#f0e8d8;">(555) 240-8800</div>
+              <div class="text-[.62rem] uppercase tracking-wider text-[#7a7068]">Phone</div>
+              <div class="text-sm mt-0.5 text-[#1c1814]">(555) 240-8800</div>
             </div>
           </div>
-
           <div class="flex items-center gap-3 sm:gap-4">
-            <div class="w-10 h-10 rounded-xl border flex items-center justify-center flex-shrink-0" style="border-color:#2a2620;">
+            <div class="icon-pill">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" stroke="#c4922a" stroke-width="1.3"/>
                 <path d="M1.5 5.5l6.5 4 6.5-4" stroke="#c4922a" stroke-width="1.3" stroke-linecap="round"/>
               </svg>
             </div>
             <div>
-              <div class="text-[.62rem] uppercase tracking-wider" style="color:#857d72;">Email</div>
-              <div class="text-sm mt-0.5" style="color:#f0e8d8;">hello@blueprintandbeam.com</div>
+              <div class="text-[.62rem] uppercase tracking-wider text-[#7a7068]">Email</div>
+              <div class="text-sm mt-0.5 text-[#1c1814]">hello@blueprintandbeam.com</div>
             </div>
           </div>
         </div>
@@ -853,7 +879,7 @@
 
       <!-- Right: form -->
       <div class="reveal d2">
-        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate>
+        <form id="contactForm" onsubmit="handleSubmit(event)" novalidate class="bg-white border rounded-2xl p-6 sm:p-8 shadow-sm" style="border-color:#e5ddd0;">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
             <div>
               <label class="f-label" for="fname">First Name</label>
@@ -875,11 +901,11 @@
           <div class="mb-5">
             <label class="f-label" for="ptype">Project Type</label>
             <select id="ptype" class="f-input" style="cursor:pointer;" required>
-              <option value="" style="background:#0d0c0a;">Select project type...</option>
-              <option value="new-build"  style="background:#0d0c0a;">New Home Build</option>
-              <option value="renovation" style="background:#0d0c0a;">Full Renovation</option>
-              <option value="addition"   style="background:#0d0c0a;">Home Addition</option>
-              <option value="other"      style="background:#0d0c0a;">Other</option>
+              <option value="">Select project type...</option>
+              <option value="new-build">New Home Build</option>
+              <option value="renovation">Full Renovation</option>
+              <option value="addition">Home Addition</option>
+              <option value="other">Other</option>
             </select>
           </div>
           <div class="mb-7">
@@ -889,9 +915,9 @@
           <button type="submit" class="btn-g w-full text-center">Send Enquiry</button>
         </form>
 
-        <div id="formSuccess" class="hidden mt-5 p-4 sm:p-5 border rounded-xl text-center" style="border-color:#c4922a;">
-          <div class="font-medium mb-1" style="color:#c4922a;">Message Received</div>
-          <div class="text-sm" style="color:#857d72;">We'll be in touch within one business day.</div>
+        <div id="formSuccess" class="hidden mt-5 p-5 border rounded-2xl text-center bg-white" style="border-color:#c4922a;">
+          <div class="font-semibold mb-1 text-[#c4922a]">Message Received</div>
+          <div class="text-sm text-[#7a7068]">We'll be in touch within one business day.</div>
         </div>
       </div>
 
@@ -901,23 +927,23 @@
 
 
 <!-- ========================================================
-     FOOTER
+     FOOTER — dark for contrast
 ======================================================== -->
-<footer class="border-t py-12 sm:py-16" style="border-color:#2a2620;">
+<footer class="py-12 sm:py-16" style="background:#1c1814;">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
-    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-14">
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-10 sm:mb-12">
 
       <!-- Brand -->
       <div class="sm:col-span-2">
         <div class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-5">
           <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
             <rect x="4" y="21" width="26" height="9" rx="1" fill="#c4922a"/>
-            <rect x="8" y="13" width="18" height="10" rx="1" fill="#ddb96a" opacity=".75"/>
+            <rect x="8" y="13" width="18" height="10" rx="1" fill="#ddb96a" opacity=".8"/>
             <polygon points="17,2 30,13 4,13" fill="#c4922a"/>
           </svg>
           <div>
-            <div class="font-serif font-bold text-[1rem] leading-none" style="color:#f0e8d8;">Blueprint <span style="color:#c4922a">&amp;</span> Beam</div>
+            <div class="font-serif font-bold text-[1rem] leading-none text-[#f0e8d8]">Blueprint <span style="color:#c4922a">&amp;</span> Beam</div>
             <div class="text-[.6rem] tracking-[.18em] uppercase mt-[3px]" style="color:#857d72;">Residential Construction</div>
           </div>
         </div>
@@ -925,13 +951,13 @@
           Your complete residential construction partner. One company, every trade, no exceptions.
         </p>
         <div class="flex gap-3 mt-5">
-          <a href="#" class="w-10 h-10 border rounded-lg flex items-center justify-center transition-colors hover:border-[#c4922a] hover:text-[#c4922a]" style="border-color:#2a2620;color:#857d72;" aria-label="Facebook">
+          <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:#857d72;" onmouseover="this.style.background='rgba(196,146,42,.2)';this.style.color='#c4922a'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.color='#857d72'" aria-label="Facebook">
             <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
           </a>
-          <a href="#" class="w-10 h-10 border rounded-lg flex items-center justify-center transition-colors hover:border-[#c4922a] hover:text-[#c4922a]" style="border-color:#2a2620;color:#857d72;" aria-label="Instagram">
+          <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:#857d72;" onmouseover="this.style.background='rgba(196,146,42,.2)';this.style.color='#c4922a'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.color='#857d72'" aria-label="Instagram">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="#" class="w-10 h-10 border rounded-lg flex items-center justify-center transition-colors hover:border-[#c4922a] hover:text-[#c4922a]" style="border-color:#2a2620;color:#857d72;" aria-label="LinkedIn">
+          <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,.06);color:#857d72;" onmouseover="this.style.background='rgba(196,146,42,.2)';this.style.color='#c4922a'" onmouseout="this.style.background='rgba(255,255,255,.06)';this.style.color='#857d72'" aria-label="LinkedIn">
             <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
           </a>
         </div>
@@ -939,7 +965,7 @@
 
       <!-- Services -->
       <div>
-        <div class="text-sm font-medium mb-4" style="color:#f0e8d8;">Services</div>
+        <div class="text-sm font-medium mb-4 text-[#f0e8d8]">Services</div>
         <ul class="space-y-2 sm:space-y-3 text-sm" style="color:#857d72;">
           <li><a href="#services" class="hover:text-[#f0e8d8] transition-colors">Architectural Design</a></li>
           <li><a href="#services" class="hover:text-[#f0e8d8] transition-colors">Foundation &amp; Framing</a></li>
@@ -952,7 +978,7 @@
 
       <!-- Company -->
       <div>
-        <div class="text-sm font-medium mb-4" style="color:#f0e8d8;">Company</div>
+        <div class="text-sm font-medium mb-4 text-[#f0e8d8]">Company</div>
         <ul class="space-y-2 sm:space-y-3 text-sm" style="color:#857d72;">
           <li><a href="#about"        class="hover:text-[#f0e8d8] transition-colors">About Us</a></li>
           <li><a href="#process"      class="hover:text-[#f0e8d8] transition-colors">Our Process</a></li>
@@ -963,9 +989,9 @@
       </div>
     </div>
 
-    <hr class="divider mb-6 sm:mb-8" />
+    <hr class="divider-dark mb-6 sm:mb-8" />
 
-    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
       <div class="text-xs order-2 sm:order-1" style="color:#857d72;">&copy; 2025 Blueprint &amp; Beam Construction. All rights reserved.</div>
       <div class="flex gap-4 sm:gap-6 text-xs order-1 sm:order-2" style="color:#857d72;">
         <a href="#" class="hover:text-[#f0e8d8] transition-colors">Privacy Policy</a>
@@ -978,39 +1004,29 @@
 </footer>
 
 
-<!-- ========================================================
-     SCRIPTS
-======================================================== -->
 <script>
-  // Nav scroll effect
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
     nav.classList.toggle('nav-scrolled', window.scrollY > 50);
   }, { passive: true });
 
-  // Mobile menu
   let menuOpen = false;
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
-
   hamburger.addEventListener('click', () => {
     menuOpen = !menuOpen;
     mobileMenu.classList.toggle('open', menuOpen);
     hamburger.setAttribute('aria-expanded', String(menuOpen));
   });
-
   function closeMob() {
     menuOpen = false;
     mobileMenu.classList.remove('open');
     hamburger.setAttribute('aria-expanded', 'false');
   }
-
-  // Close menu on outside tap
   document.addEventListener('click', (e) => {
     if (menuOpen && !nav.contains(e.target)) closeMob();
   });
 
-  // Scroll reveal
   const revealObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
@@ -1018,7 +1034,6 @@
   }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-  // Counter animation
   const counterObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -1039,7 +1054,6 @@
   }, { threshold: 0.5 });
   document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
 
-  // Form submit
   function handleSubmit(e) {
     e.preventDefault();
     const form = document.getElementById('contactForm');
@@ -1051,6 +1065,5 @@
     }, 700);
   }
 </script>
-
 </body>
 </html>
